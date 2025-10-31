@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\Usuario\\Desktop\\Taller de Lenguajes II - 2025\\TPs\\TP08\\tl2-tp8-2025-paulaNerea\\tl2-tp8-2025-paulaNerea.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\Usuario\\Desktop\\Taller de Lenguajes II - 2025\\TPs\\TP08\\tl2-tp8-2025-paulaNerea\\tl2-tp8-2025-paulaNerea.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\Usuario\\Desktop\\Taller de Lenguajes II - 2025\\TPs\\TP08\\tl2-tp8-2025-paulaNerea\\tl2-tp8-2025-paulaNerea.csproj",
+        "projectName": "tl2-tp8-2025-paulaNerea",
+        "projectPath": "C:\\Users\\Usuario\\Desktop\\Taller de Lenguajes II - 2025\\TPs\\TP08\\tl2-tp8-2025-paulaNerea\\tl2-tp8-2025-paulaNerea.csproj",
+        "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Usuario\\Desktop\\Taller de Lenguajes II - 2025\\TPs\\TP08\\tl2-tp8-2025-paulaNerea\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Usuario\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Data.SQLite": {
+              "target": "Package",
+              "version": "[9.0.10, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
