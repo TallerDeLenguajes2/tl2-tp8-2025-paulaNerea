@@ -1,5 +1,4 @@
-namespace tl2_tp7_2025_paulaNerea.Models;
-
+namespace tl2_tp8_2025_paulaNerea.Models;
 public class PresupuestoDetalle
 {
     private Producto producto;
