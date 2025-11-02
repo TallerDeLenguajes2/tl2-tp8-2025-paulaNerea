@@ -1,0 +1,34 @@
+using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using tl2_tp8_2025_paulaNerea.Models;
+using tl2_tp8_2025_paulaNerea.Repositories;
+
+namespace tl2_tp8_2025_paulaNerea.Controllers;
+
+public class PresupuestosController : Controller
+{
+    private PresupuestoRepository presupuestoRepository;
+    public PresupuestosController()
+    {
+        presupuestoRepository = new PresupuestoRepository();
+    }
+
+
+    [HttpGet]
+    public IActionResult Index()
+    {
+        List<Presupuesto> presupuestos = presupuestoRepository.GetAll();
+        return View(presupuestos);
+    }
+
+    [HttpGet]
+    public IActionResult Details()
+    {
+        List<Presupuesto> presupuestos = presupuestoRepository.GetAll();
+        return View(presupuestos);
+    }
+    
+    
+
+}
+

@@ -1,0 +1,24 @@
+@model Producto
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Producto</title>
+</head>
+<body>
+    <form asp-controller="Productos" asp-action="Create" method="post">
+        <div class="form-group">
+            <label asp-for="@Model.Descripcion">Descripción: </label>
+            <input asp-for="@Model.Descripcion" class="form-control">
+        </div>
+        <div class="form-group">
+            <label asp-for="@Model.Precio">Precio: </label>
+            <input asp-for="@Model.Precio" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar</button>
+    </form>
+    
+</body>
+</html>

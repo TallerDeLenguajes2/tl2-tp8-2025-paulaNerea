@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Presupuestos";
+}
+
+@model List<Presupuesto>
+
+<body>
+    <h1>Detalles de Presupuestos</h1>
+    <br>
+    <div>
+        @foreach (Presupuesto presupuesto in Model)
+        {
+            <article>
+                <p>Id: @presupuesto.IdPresupuesto</p>
+                <p>Nombre Destinatario: @presupuesto.NombreDestinatario</p>
+                <p>Productos Asociados: </p>
+                @foreach (PresupuestoDetalle detalle in presupuesto.Detalle)
+                {
+                    <ul>
+                        <li>Descripción: @detalle.Producto.Descripcion - Cantidad: @detalle.Cantidad</li>
+                    </ul>
+                }
+            </article>
+        }
+    </div>
+</body>

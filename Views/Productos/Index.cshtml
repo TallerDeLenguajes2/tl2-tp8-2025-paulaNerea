@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Productos";
+}
+
+@model List<Producto>
+
+<body>
+    <h1>Index Productos</h1>
+    <p>Listado de Productos</p>
+    @* <ul>
+        @foreach (Producto producto in Model)
+        {
+            <li>@producto.Descripcion</li>
+            <li>$@producto.Precio</li>
+        }
+    </ul> *@
+    <table class="table table-dark">
+        <thead>
+            <tr>
+                <th>Descripción</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            @foreach (Producto producto in Model)
+            {
+                <tr>
+                    <td>@producto.Descripcion</td>
+                    <td>$@producto.Precio</td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</body>
+
+
+

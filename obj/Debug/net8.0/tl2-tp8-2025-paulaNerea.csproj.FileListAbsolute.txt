@@ -55,3 +55,4 @@ C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP08\tl2-tp8-2025-pau
 C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP08\tl2-tp8-2025-paulaNerea\obj\Debug\net8.0\tl2-tp8-2025-paulaNerea.pdb
 C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP08\tl2-tp8-2025-paulaNerea\obj\Debug\net8.0\tl2-tp8-2025-paulaNerea.genruntimeconfig.cache
 C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP08\tl2-tp8-2025-paulaNerea\obj\Debug\net8.0\ref\tl2-tp8-2025-paulaNerea.dll
+C:\Users\Usuario\Desktop\Taller de Lenguajes II - 2025\TPs\TP08\tl2-tp8-2025-paulaNerea\obj\Debug\net8.0\tl2-tp8-2025-paulaNerea.sourcelink.json
