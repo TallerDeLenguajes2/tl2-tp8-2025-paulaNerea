@@ -46,6 +46,22 @@ public class ProductosController : Controller
         productoRepository.ActualizarProducto(producto);
         return RedirectToAction("Index");
     }
+
+    [HttpGet]
+    public IActionResult Delete(int idProducto)
+    {
+        List<Producto> productos = productoRepository.GetAll();
+        return View(productos.FirstOrDefault(p => p.IdProducto == idProducto));
+    }
+
+    // NO PUEDO LLAMAR A AMBOS "Delete"
+    [HttpPost]
+    [ActionName("Delete")] // Le dice al routing que responda a la URL /Delete
+    public IActionResult DeleteConfirmado(int idProducto)
+    {
+        productoRepository.Eliminar(idProducto);
+        return RedirectToAction("Index");
+    }
     
 
 
