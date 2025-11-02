@@ -1,26 +1,44 @@
-@{
-    ViewData["Title"] = "Presupuestos";
-}
+@model Presupuesto 
 
-@model List<Presupuesto>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles</title>
+</head>
 
 <body>
-    <h1>Detalles de Presupuestos</h1>
+    <h1>Detalles del Presupuesto</h1>
     <br>
     <div>
-        @foreach (Presupuesto presupuesto in Model)
-        {
-            <article>
-                <p>Id: @presupuesto.IdPresupuesto</p>
-                <p>Nombre Destinatario: @presupuesto.NombreDestinatario</p>
+        <article>
+                <p>Nombre Destinatario: @Model.NombreDestinatario</p>
+                <p>Fecha De Creación: @Model.FechaCreacion</p>
                 <p>Productos Asociados: </p>
-                @foreach (PresupuestoDetalle detalle in presupuesto.Detalle)
-                {
-                    <ul>
-                        <li>Descripción: @detalle.Producto.Descripcion - Cantidad: @detalle.Cantidad</li>
-                    </ul>
-                }
+                <table class="table">
+                    <thead class="thead-dark">
+                        <th>Descripción</th>
+                        <th>Cantidad</th>
+                        <th>Precio Unit.</th>
+                    </thead>
+                    <tbody>
+                        @foreach (PresupuestoDetalle detalle in Model.Detalle)
+                        {
+                            <tr>
+                                <td>@detalle.Producto.Descripcion</td>
+                                <td>@detalle.Cantidad</td>
+                                <td>$@detalle.Producto.Precio</td>
+                            </tr>
+                        }
+                        <tr class="table-dark">
+                            <td colspan="2">Monto Total</td>
+                            <td colspan="1">$@Model.MontoPresupuesto()</td>
+                        </tr>
+                    </tbody>
+                </table>
             </article>
-        }
     </div>
 </body>
+
+</html>

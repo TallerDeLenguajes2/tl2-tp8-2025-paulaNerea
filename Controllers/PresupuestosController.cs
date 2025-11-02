@@ -22,11 +22,13 @@ public class PresupuestosController : Controller
     }
 
     [HttpGet]
-    public IActionResult Details()
+    public IActionResult Details(int idPresupuesto)
     {
-        List<Presupuesto> presupuestos = presupuestoRepository.GetAll();
-        return View(presupuestos);
+        Presupuesto buscado = presupuestoRepository.GetPresupuesto(idPresupuesto);
+        return View(buscado);
     }
+
+
     
     
 
