@@ -40,7 +40,27 @@ public class ProductoRepository
         comando.ExecuteNonQuery();
     }
 
-    public bool ActualizarProducto(int id, string nueva_descripcion, int nuevo_precio)
+    // public bool ActualizarProducto(int id, string nueva_descripcion, int nuevo_precio)
+    // {
+    //     int cant = 0;
+    //     using (var conexion = new SqliteConnection(_connectionString))
+    //     {
+    //         conexion.Open();
+
+    //         string query = "UPDATE Productos SET Descripcion = @Descripcion, Precio = @Precio WHERE idProducto = @id";
+
+    //         using var comando = new SqliteCommand(query, conexion);
+
+    //         comando.Parameters.Add(new SqliteParameter("@Descripcion", nueva_descripcion));
+    //         comando.Parameters.Add(new SqliteParameter("@Precio", nuevo_precio));
+    //         comando.Parameters.Add(new SqliteParameter("@id", id));
+
+    //         cant = comando.ExecuteNonQuery();
+    //     }
+    //     return cant > 0;
+    // }
+
+    public bool ActualizarProducto(Producto producto)
     {
         int cant = 0;
         using (var conexion = new SqliteConnection(_connectionString))
@@ -51,9 +71,9 @@ public class ProductoRepository
 
             using var comando = new SqliteCommand(query, conexion);
 
-            comando.Parameters.Add(new SqliteParameter("@Descripcion", nueva_descripcion));
-            comando.Parameters.Add(new SqliteParameter("@Precio", nuevo_precio));
-            comando.Parameters.Add(new SqliteParameter("@id", id));
+            comando.Parameters.Add(new SqliteParameter("@Descripcion", producto.Descripcion));
+            comando.Parameters.Add(new SqliteParameter("@Precio", producto.Precio));
+            comando.Parameters.Add(new SqliteParameter("@id", producto.IdProducto));
 
             cant = comando.ExecuteNonQuery();
         }

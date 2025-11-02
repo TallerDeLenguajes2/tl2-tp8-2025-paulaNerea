@@ -26,12 +26,28 @@ public class ProductosController : Controller
         return View(new Producto());
     }
 
-    [HttpPost] 
+    [HttpPost]
     public IActionResult Create(Producto producto)
     {
         productoRepository.Alta(producto);
         return RedirectToAction("Index");
     }
+
+    [HttpGet]
+    public IActionResult Edit(int idProducto)
+    {
+        List<Producto> productos = productoRepository.GetAll();
+        return View(productos.FirstOrDefault(p => p.IdProducto == idProducto));
+    }
+
+    [HttpPost]
+    public IActionResult Edit(Producto producto)
+    {
+        productoRepository.ActualizarProducto(producto);
+        return RedirectToAction("Index");
+    }
+    
+
 
 }
 
