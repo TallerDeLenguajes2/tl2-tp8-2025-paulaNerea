@@ -35,7 +35,6 @@ public class PresupuestosController : Controller
         return View(buscado);
     }
 
-    // PUna
     [HttpPost]
     [ActionName("Delete")] 
     public IActionResult DeleteConfirmado(int idPresupuesto)
