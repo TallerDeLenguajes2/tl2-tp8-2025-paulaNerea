@@ -28,6 +28,24 @@ public class PresupuestosController : Controller
         return View(buscado);
     }
 
+    [HttpGet]
+    public IActionResult Delete(int idPresupuesto)
+    {
+        Presupuesto buscado = presupuestoRepository.GetPresupuesto(idPresupuesto);
+        return View(buscado);
+    }
+
+    // PUna
+    [HttpPost]
+    [ActionName("Delete")] 
+    public IActionResult DeleteConfirmado(int idPresupuesto)
+    {
+        presupuestoRepository.Eliminar(idPresupuesto);
+        return RedirectToAction("Index");
+    }
+
+    
+
 
     
     

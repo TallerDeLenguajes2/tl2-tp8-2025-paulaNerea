@@ -1,0 +1,25 @@
+@model Presupuesto
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar Presupuesto</title>
+</head>
+<body>
+    <form asp-controller="Presupuestos" asp-action="Delete" method="post">
+        <input hidden asp-for="@Model.IdPresupuesto">
+        <div class="card">
+            <div class="card-body">
+                Desea Eliminar el Presupuesto de: @Model.NombreDestinatario?
+            </div>
+        </div>
+        <div class="d-flex justify-content-center">
+            <button type="submit" class="btn btn-danger">SI</button>
+            <a href="Index" class="btn btn-primary">NO</a>
+        </div>
+    </form>
+    
+</body>
+</html>
