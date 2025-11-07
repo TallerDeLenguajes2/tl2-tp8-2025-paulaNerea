@@ -22,6 +22,21 @@ public class PresupuestosController : Controller
     }
 
     [HttpGet]
+    public IActionResult Create()
+    {
+        return View(new Presupuesto());
+    }
+
+    [HttpPost]
+    public IActionResult Create(Presupuesto presupuesto)
+    {
+        presupuesto.Detalle = [];
+        presupuestoRepository.Alta(presupuesto);
+
+        return RedirectToAction("Index");
+    }
+
+    [HttpGet]
     public IActionResult Details(int idPresupuesto)
     {
         Presupuesto buscado = presupuestoRepository.GetPresupuesto(idPresupuesto);
