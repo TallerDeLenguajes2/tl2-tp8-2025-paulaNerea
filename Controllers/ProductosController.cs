@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using tl2_tp8_2025_paulaNerea.Models;
 using tl2_tp8_2025_paulaNerea.Repositories;
+using tl2_tp8_2025_paulaNerea.ViewModels;
 
 namespace tl2_tp8_2025_paulaNerea.Controllers;
 
@@ -23,13 +24,28 @@ public class ProductosController : Controller
     [HttpGet]
     public IActionResult Create()
     {
-        return View(new Producto());
+        return View(new ProductoViewModel());
     }
 
     [HttpPost]
-    public IActionResult Create(Producto producto)
+    public IActionResult Create(ProductoViewModel productoVM)
     {
+        // 1. CHEQUEO DE SEGURIDAD DEL SERVIDOR
+        if (!ModelState.IsValid)
+        {
+            return View(productoVM);
+        }
+
+        // 2. SI ES VÁLIDO
+        var producto = new Producto
+        {
+            Descripcion = productoVM.Descripcion,
+            Precio = productoVM.Precio
+        };
+
+        // 3. LLAMADA AL REPO   
         productoRepository.Alta(producto);
+        
         return RedirectToAction("Index");
     }
 

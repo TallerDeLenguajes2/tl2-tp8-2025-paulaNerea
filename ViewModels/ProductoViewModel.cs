@@ -14,6 +14,6 @@ public class ProductoViewModel
     // Validación: Requerido y debe ser positivo
     [Display(Name = "Precio Unitario")]
     [Required(ErrorMessage = "El precio es obligatorio.")]
-    [Range(0.01, double.MaxValue, ErrorMessage = "El precio debe ser un valor positivo.")]
-    public decimal Precio { get; set; }
+    [Range(1, int.MaxValue, ErrorMessage = "El precio debe ser un valor positivo.")]
+    public int Precio { get; set; }
 }

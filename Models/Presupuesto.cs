@@ -36,8 +36,8 @@ public class Presupuesto
 
     public double MontoPresupuestoConIva()
     {
-        float monto = MontoPresupuesto();
-        return monto * 0.21;
+        int monto = MontoPresupuesto();
+        return monto * 1.21;
     }
 
     public int CantidadProductos()

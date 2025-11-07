@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("tl2-tp8-2025-paulaNerea")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+661e762349683fe651524bc38dc6d8a1e3bf6e6d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0087c15cdf9a15b228006aeec297cc24cf988a58")]
 [assembly: System.Reflection.AssemblyProductAttribute("tl2-tp8-2025-paulaNerea")]
 [assembly: System.Reflection.AssemblyTitleAttribute("tl2-tp8-2025-paulaNerea")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
