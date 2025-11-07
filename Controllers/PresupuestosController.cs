@@ -44,6 +44,19 @@ public class PresupuestosController : Controller
     }
 
     [HttpGet]
+    public IActionResult Edit(int idPresupuesto)
+    {
+        Presupuesto buscado = presupuestoRepository.GetPresupuesto(idPresupuesto);
+        return View(buscado);
+    }
+
+    public IActionResult Edit(Presupuesto presupuesto)
+    {
+        presupuestoRepository.ActualizarPresupuesto(presupuesto);
+        return RedirectToAction("Index");
+    }    
+
+    [HttpGet]
     public IActionResult Delete(int idPresupuesto)
     {
         Presupuesto buscado = presupuestoRepository.GetPresupuesto(idPresupuesto);

@@ -63,6 +63,24 @@ public class PresupuestoRepository
         return idPresupuesto > 0;
     }
 
+    public bool ActualizarPresupuesto(Presupuesto presupuesto)
+    {
+        using var conexion = new SqliteConnection(_connectionString);
+        conexion.Open();
+
+        string queryPresu = "UPDATE Presupuestos SET NombreDestinatario = @NombreDestinatario, FechaCreacion = @FechaCreacion WHERE idPresupuesto = @id";
+
+        using var comandoPresu = new SqliteCommand(queryPresu, conexion);
+
+        comandoPresu.Parameters.Add(new SqliteParameter("@NombreDestinatario", presupuesto.NombreDestinatario));
+        comandoPresu.Parameters.Add(new SqliteParameter("@FechaCreacion", presupuesto.FechaCreacion));
+        comandoPresu.Parameters.Add(new SqliteParameter("@id", presupuesto.IdPresupuesto));
+
+        int cant = comandoPresu.ExecuteNonQuery();
+
+        return cant > 0;
+    }
+
     public List<Presupuesto> GetAll()
     {
         var presupuestos = new List<Presupuesto>();
