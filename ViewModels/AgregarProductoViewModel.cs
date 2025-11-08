@@ -10,6 +10,7 @@ public class AgregarProductoViewModel
 
     // ID del producto seleccionado en el dropdown
     [Display(Name = "Producto a agregar")]
+    [Required(ErrorMessage = "Debe seleccionar un producto de la lista.")]
     public int IdProducto { get; set; }
 
     // Validación: Requerido y debe ser positivo

@@ -5,38 +5,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalles</title>
+    <title>Detalles del Presupuesto</title>
 </head>
 
 <body>
-    <h1>Detalles del Presupuesto</h1>
-    <br>
+    <h1>Presupuesto Nro. @Model.IdPresupuesto</h1>
+    <hr />
     <div>
         <article>
                 <p>Nombre Destinatario: @Model.NombreDestinatario</p>
                 <p>Fecha De Creación: @Model.FechaCreacion</p>
-                <p>Productos Asociados: </p>
+
+                <p>Detalle de Productos: </p>
+
                 <table class="table">
                     <thead class="thead-dark">
                         <th>Descripción</th>
                         <th>Cantidad</th>
                         <th>Precio Unit.</th>
+                        <th>Sub. Total</th>
                     </thead>
                     <tbody>
                         @foreach (PresupuestoDetalle detalle in Model.Detalle)
                         {
+                            int subTotal = detalle.Producto.Precio * @detalle.Cantidad;
                             <tr>
                                 <td>@detalle.Producto.Descripcion</td>
                                 <td>@detalle.Cantidad</td>
                                 <td>$@detalle.Producto.Precio</td>
+                                
+                                <td>$@subTotal.ToString("N2")</td>
                             </tr>
                         }
                         <tr class="table-dark">
-                            <td colspan="2">Monto Total</td>
+                            <td colspan="3">Monto Total</td>
                             <td colspan="1">$@Model.MontoPresupuesto()</td>
                         </tr>
                     </tbody>
                 </table>
+                <a class="btn btn-primary btn-lg" asp-controller="Presupuestos" asp-action="AgregarProducto" asp-route-IdPresupuesto="@Model.IdPresupuesto">Agregar Producto</a>
             </article>
     </div>
 </body>

@@ -169,18 +169,13 @@ public class PresupuestoRepository
         return null;
     }
 
-    public bool AddProducto(int idPresupuesto, int idProducto, int cantidad)
+    public bool AddDetalle(int idPresupuesto, int idProducto, int cantidad)
     {
-        Presupuesto presupuesto = GetPresupuesto(idPresupuesto);
+        int filas = 0;
 
-        ProductoRepository productoRepository = new ProductoRepository();
-        Producto producto = productoRepository.GetProducto(idProducto);
-
-        if (presupuesto != null && producto != null)
+        using (var conexion = new SqliteConnection(_connectionString))
         {
-
-            using var conexion = new SqliteConnection(_connectionString);
-            conexion.Open();
+          conexion.Open();
 
             string query = "INSERT INTO PresupuestosDetalle (idPresupuesto, idProducto, Cantidad) VALUES (@idPresupuesto, @idProducto, @Cantidad)";
 
@@ -190,15 +185,10 @@ public class PresupuestoRepository
             comando.Parameters.Add(new SqliteParameter("@idProducto", idProducto));
             comando.Parameters.Add(new SqliteParameter("@Cantidad", cantidad));
 
-            comando.ExecuteNonQuery();
-
-            presupuesto.Detalle.Add(new PresupuestoDetalle(producto, cantidad));
-
-            // faltan controles 
-            return true;
+            filas = comando.ExecuteNonQuery(); 
         }
-
-        return false;
+            
+        return filas > 0;
     }
     
     public bool Eliminar(int id)

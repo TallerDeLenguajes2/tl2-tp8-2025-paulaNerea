@@ -66,6 +66,7 @@ public class ProductosController : Controller
     }
 
     [HttpPost]
+    // public IActionResult Edit(int id, ProductoViewModel productoVM) CONSULTAR!!
     public IActionResult Edit(ProductoViewModel productoVM)
     {
         // 1. CHEQUEO DE SEGURIDAD DEL SERVIDOR
