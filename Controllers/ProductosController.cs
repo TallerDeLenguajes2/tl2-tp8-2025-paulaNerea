@@ -53,12 +53,36 @@ public class ProductosController : Controller
     public IActionResult Edit(int idProducto)
     {
         List<Producto> productos = productoRepository.GetAll();
-        return View(productos.FirstOrDefault(p => p.IdProducto == idProducto));
+        Producto producto = productos.FirstOrDefault(p => p.IdProducto == idProducto);
+
+        var productoVM = new ProductoViewModel
+        {
+            IdProducto = producto.IdProducto,
+            Descripcion = producto.Descripcion,
+            Precio = producto.Precio
+        };
+
+        return View(productoVM);
     }
 
     [HttpPost]
-    public IActionResult Edit(Producto producto)
+    public IActionResult Edit(ProductoViewModel productoVM)
     {
+        // 1. CHEQUEO DE SEGURIDAD DEL SERVIDOR
+        if (!ModelState.IsValid)
+        {
+            return View(productoVM);
+        }
+
+        // 2. Mapeo Manual de VM a Modelo de Dominio
+        var producto = new Producto
+        {
+            IdProducto = productoVM.IdProducto,
+            Descripcion = productoVM.Descripcion,
+            Precio = productoVM.Precio
+        };
+
+        // 3. Llamada al Repositorio
         productoRepository.ActualizarProducto(producto);
         return RedirectToAction("Index");
     }
